@@ -1,29 +1,38 @@
-"""One Pan, One Perfect Omelette - entry program.
+#!/usr/bin/env python3
+"""Golden Masala Omelette — one-pan recipe entry.
 
-Writes the complete omelette recipe as plain text to entry.txt.
-Deterministic: no clock, no randomness, no network, no file reads.
+The program writes the full recipe text to entry.txt and nothing else.
+It is fully deterministic: a fixed string, no clock, no randomness,
+no network access, no reads from the filesystem.
+
+Round-1 optimization winner (H1): judged margin 2 over the live v1
+entry in both orders, the only candidate that passed the resubmit gate.
 """
 
 import os
 
-RECIPE = """Brown-Butter Crackling Parmesan-Crust Omelette
-3 large eggs, 1 tbsp cold water, 1/4 tsp fine salt, 1/8 tsp white pepper, 2 tbsp unsalted butter, 3 tbsp grated Parmesan, 40 g grated Gruyere, 1 tbsp chives, 1 tsp creme fraiche.
-1. Whisk eggs, water, salt and pepper 30 sec until uniform, no streaks.
-2. Heat a 20 cm non-stick pan over medium heat; melt butter 1 min until amber, brown-flecked.
-3. Sprinkle Parmesan; let it crisp 30 sec into a lacy, crackling golden crust.
-4. Pour in eggs; stir constantly 20 sec, scraping the base.
-5. When just set but glossy, scatter Gruyere and chives, fold in thirds, slide onto a plate. Rest 30 sec; top with creme fraiche.
-Variations: (1) Smoked Gouda + diced ham + Dijon. (2) 40 g caramelised apple + 30 g sharp cheddar + sage.
-Tips: (1) Cold water steams inside the eggs; that is the fluff. (2) Rest it uncovered so the crust stays crisp; carryover heat finishes the eggs. (3) Never use high heat; brown butter burns in seconds and the eggs go rubbery."""
+RECIPE = """Golden Masala Omelette
+3 large eggs, 1 tbsp cold water, 1/4 tsp salt, 1/8 tsp pepper, 1/4 tsp turmeric, 1/4 tsp cumin, 1/4 tsp chili flakes, 1 tbsp ghee, 2 tbsp onion, 2 tbsp tomato, 1 tbsp cilantro.
+1. Whisk eggs, water, salt, pepper and spices 30 sec until gold, no streaks.
+2. Heat a 20 cm pan over medium heat 1 min; melt ghee till shimmers.
+3. Fry onion and tomato 1 min until onion clears and tomato softens.
+4. Pour in eggs; pull set edges in every 10 sec for 40 sec, tilting to fill gaps.
+5. When just set but glossy, fold in thirds, slide to a warm plate. Rest 30 sec; add cilantro.
+Variations: (1) 40 g crumbled paneer + 1 tbsp mint chutney + 1 tsp lemon juice. (2) 40 g spiced lamb mince, cooked 2 min first + 1 tbsp yogurt + 1 tsp garam masala.
+Tips: (1) Turmeric turns the eggs gold before heat does; pull them while pale gold. (2) Cold water turns to steam inside the eggs; trapped steam is the lift. (3) Stop whisking once blended; over-beaten eggs foam and dry out, turning rubbery."""
 
-def main():
-    # Gate guard: the entry must be 1-1000 characters of UTF-8 text.
-    assert 1 <= len(RECIPE) <= 1000, "entry out of gate: %d chars" % len(RECIPE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(RECIPE)
+
+def run():
+    # The competition gate is 1-1000 characters of UTF-8 text.
+    size = len(RECIPE)
+    if not 1 <= size <= 1000:
+        raise SystemExit("recipe out of gate: %d characters" % size)
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(RECIPE)
+
 
 if __name__ == "__main__":
-    main()
+    run()
